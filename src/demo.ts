@@ -28,9 +28,12 @@ export function demoSnapshot(
           i === 0 ? 0.18 + ((row + (sign === 1 ? 4 : 0)) % 10) * 0.024 : i * 2.5 + random() * 2;
         const price = mid * (1 + (sign * offset) / 10000);
         const liquidity = (1.45 - (0.8 * i) / 80) * (0.25 + random() ** 2 * 1.7);
-        const wall = i === ((row * 13 + (sign === 1 ? 19 : 8)) % 37) + 1 || i === 56 + row;
+        const wall = random() < 0.024 || (i === 6 + row && row % 3 === 0);
         const notional =
-          125000 * (wall ? 9 + random() * 4 : liquidity) * (sign === 1 ? 0.93 : 1.07);
+          125000 *
+          (0.78 + 0.05 * row) *
+          (wall ? 6 + random() * 10 : liquidity) *
+          (sign === 1 ? 0.93 : 1.07);
         return [price, notional / price];
       });
     }

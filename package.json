@@ -17,11 +17,17 @@
       "types": "./dist/analytics.d.ts",
       "import": "./dist/analytics.js"
     },
-    "./widget.js": "./dist/widget.js",
+    "./widget.js": {
+      "types": "./dist/widget.d.ts",
+      "default": "./dist/widget.js"
+    },
     "./demo/index.html": "./demo/index.html"
   },
   "files": [
-    "dist",
+    "dist/{index,analytics,demo,snapshot,server}.{js,d.ts}",
+    "dist/cli.js",
+    "dist/widget.js",
+    "dist/widget.d.ts",
     "demo/index.html"
   ],
   "bin": {
@@ -29,11 +35,11 @@
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "build": "tsc && esbuild src/widget.ts --bundle --format=iife --target=es2022 --minify --outfile=dist/widget.js",
+    "build": "tsc && esbuild src/widget.ts --bundle --loader:.css=text --format=iife --target=es2022 --minify --outfile=dist/widget.js",
     "lint": "biome lint src test scripts",
     "test": "npm run build && node --test test/*.test.mjs",
     "test:live": "npm run build && node test/live.mjs",
-    "verify:package": "node scripts/verify-package.mjs",
+    "verify:package": "npm run build && node scripts/verify-package.mjs",
     "prepare": "npm run build"
   },
   "dependencies": {
