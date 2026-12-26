@@ -7,7 +7,7 @@ Deliver a self-contained canvas Web Component, static demo, TypeScript ESM analy
 - Use public spot USD or USDT books and Hyperliquid perpetual L2. Treat quotes as comparable without FX adjustment. Keep SDK defaults and attribution. Record failures per venue.
 - Bucket notionals by side relative to one cross-venue midpoint. Use the median of populated buckets for walls. Ship raw normalized levels with snapshots so the widget can reselect venues and recompute.
 - Keep browser code free of SDKs. Use deterministic data unless a snapshot is supplied. The CLI can reproduce the offline preview with `snapshot --demo`. The served demo uses an on-demand cache with CORS, a one-cycle stale fallback and clean shutdown.
-- Use esbuild-wasm for the browser bundle so development installs also avoid postinstall hooks.
+- Use Rollup 4 for the browser bundle so development installs also avoid postinstall hooks.
 
 ## Acceptance criteria
 - All ten adapters call the real public SDK methods. No credentials, private operations or raw exchange requests.
